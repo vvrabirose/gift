@@ -126,7 +126,7 @@ ctx.shadowBlur=0;sparks=sparks.filter(p=>p.t>0);requestAnimationFrame(draw)}
 requestAnimationFrame(draw)
 const track=document.getElementById('music'),toggle=document.getElementById('sound')
 let enabled=true
-const bells=['bell0.mp3','bell1.mp3'].map(src=>new Audio(src))
+const bells=['bell0.mp3?v=2','bell1.mp3?v=2'].map(src=>new Audio(src))
 function showSound(){
  const playing=enabled
  toggle.title=playing?'關閉音樂與鈴聲':'開啟音樂與鈴聲'
