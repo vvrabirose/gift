@@ -82,7 +82,15 @@ dialog::backdrop{backdrop-filter:blur(6px)}
 const colors=['#cb3622','#ffcf55','#fff6d5'],defaults=["願你冷的時候，有人把你的手放進口袋裡🤲🏻", "願你今晚好夢，明早醒來有好消息🪽", "願你想念的人，剛好也傳來一句聖誕快樂🎄", "願你的煩惱，像掌心的雪一樣融化❄️", "願新的一年，你有勇氣去做一直想做的事💪🏻", "謝謝你出現在我的這一年🫶🏻", "如果雪花能捎一句話，我想說，認識你真好🫰🏻", "聖誕快樂！願你愛的人都平安，你也是😉"]
 const list=defaults
 let index=0
-for(const wish of defaults){
+const shareWishes=[
+ '收到你的聖誕驚喜了，謝謝你！也祝你聖誕快樂 🎄',
+ '把這份溫暖送回給你，願你平安又自在 🤍',
+ '祝你和家人有個笑聲滿滿的聖誕節 ✨',
+ '今年有你真好，找天一起吃頓飯吧 🥂',
+ '送你一個隔空擁抱，天冷記得穿暖一點 🧣',
+ '祝你新的一年事事順心，好運連連 🎁'
+]
+for(const wish of shareWishes){
  const row=document.createElement('label')
  const box=document.createElement('input')
  box.type='checkbox'
