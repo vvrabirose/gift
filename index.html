@@ -50,64 +50,57 @@ dialog::backdrop{backdrop-filter:blur(6px)}
 #message{max-height:19%;top:51%}
 #signature{display:none}
 .reading #signature{display:block;position:absolute;top:71%;left:50%;transform:translateX(-50%) rotate(-5deg);font:clamp(26px,5.5dvh,52px)/1.3 script;color:#ffdfa4;text-shadow:0 2px 10px #271206}
-#editor{max-height:92dvh;padding:18px;width:min(94%,530px)}
-#editor h2{margin:0}#editor p{margin:8px}
+#replyDialog{max-height:92dvh;padding:18px;width:min(94%,530px)}
+#replyDialog h2{margin:0}#replyDialog p{margin:8px}
 #choices{max-height:38dvh;overflow:auto;text-align:left;border-block:1px solid #ffeabb44}
 #choices label{position:static;display:flex;gap:10px;align-items:center;font-size:18px;letter-spacing:0;padding:12px 4px;border-bottom:1px solid #ffffff18}
 #choices input{flex:none;width:19px;height:19px;accent-color:#f3c986}
 #choices label:has(:checked){background:#ffffff12;color:#ffdf9d}
-#lines{height:16dvh;border-radius:8px}
-#editor button{padding:10px;color:#ffdf9d}
+#replyDialog textarea{height:clamp(70px,12dvh,110px);margin:8px 0;background:#fffaf0;color:#102743}
+#choices{max-height:36dvh;overscroll-behavior:contain}
+#choices label{line-height:1.45}
+#goLine:disabled{opacity:.5;cursor:default}
+#replyDialog footer{margin-top:12px}
+
 @media(max-height:520px){#message{top:44%;max-height:21%}.reading #signature{top:65%}}
 </style>
 <main id="card"><div id="sky"></div>
 <header><h1>Merry Christmas</h1><small>聖誕快樂</small></header>
 <button id="start"><span id="star"><svg viewBox="0 0 100 100"><defs><linearGradient id="gold" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#ffc249"/></linearGradient></defs><path fill="url(#gold)" stroke="#fff6be" stroke-width="3" d="M50 4 63 35 97 39 71 61 78 94 50 76 21 94 28 61 3 39 37 35Z"/></svg></span><label>輕觸星星，開啟驚喜</label></button>
-<section id="present" inert><div id="photo"></div><button id="unwrap"><span id="message" aria-live="polite"></span><span id="signature">Vivien</span><label id="hint">點開我送你的禮物</label></button><button id="reply" onclick="replyDialog.showModal()">回傳祝福</button></section>
+<section id="present" inert><div id="photo"></div><button id="unwrap"><span id="message" aria-live="polite"></span><span id="signature">Vivien</span><label id="hint">點開我送你的禮物</label></button><button id="reply" onclick="replyDialog.showModal()">傳送祝福</button></section>
 <canvas id="snow"></canvas>
-<div class="tools"><button id="again" hidden aria-label="重新開始" onclick="location.reload()">↻</button><button aria-label="自訂祝福" title="自訂祝福" onclick="lines.value=list.join('\n');syncChoices();editor.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 17 3 21 7 8 20 3 21Z M14 6 18 10"/></svg></button></div></main>
-<dialog id="editor"><form method="dialog"><h2>挑選聖誕祝福</h2><p>可複選，也可以在下方改寫。</p><div id="choices"></div><button type="button" onclick="lines.value='';syncChoices()">清空草稿</button><button type="button" onclick="lines.value=list.join('\n');syncChoices()">還原已儲存內容</button><p>每行一句，僅儲存在這台裝置。</p><textarea id="lines" required></textarea><button formnovalidate>取消</button><button value="save">儲存祝福</button></form></dialog>
-<dialog id="replyDialog" aria-labelledby="rt"><h2 id="rt">回傳祝福</h2>
-<form id="replyForm"><textarea id="note" aria-label="回傳的祝福" autofocus required maxlength="500" placeholder="也想對你說，聖誕快樂⋯⋯"></textarea>
-<p>前往 LINE 後，選擇收件人再送出。</p>
-<button type="button" onclick="replyDialog.close()">取消</button><button id="goLine">前往 LINE</button></form></dialog>
+<div class="tools"><button id="again" hidden aria-label="重新開始" onclick="location.reload()">↻</button></div></main>
+<dialog id="replyDialog" aria-labelledby="rt">
+<h2 id="rt" tabindex="-1" autofocus>傳送祝福</h2>
+<form id="replyForm">
+<textarea id="note" maxlength="500" aria-label="自己寫祝福" placeholder="寫下想說的話，或直接勾選下方祝福⋯"></textarea>
+<p id="pick">聖誕祝福（可複選）</p>
+<div id="choices" role="group" aria-labelledby="pick"></div>
+<footer><button type="button" onclick="replyDialog.close()">取消</button><button id="goLine" disabled>前往 LINE</button></footer>
+</form></dialog>
 <script>
-note.oninput=()=>note.setCustomValidity('')
+const colors=['#cb3622','#ffcf55','#fff6d5'],defaults=["願你冷的時候，有人把你的手放進口袋裡🤲🏻", "願你今晚好夢，明早醒來有好消息🪽", "願你想念的人，剛好也傳來一句聖誕快樂🎄", "願你的煩惱，像掌心的雪一樣融化❄️", "願新的一年，你有勇氣去做一直想做的事💪🏻", "謝謝你出現在我的這一年🫶🏻", "如果雪花能捎一句話，我想說，認識你真好🫰🏻", "聖誕快樂！願你愛的人都平安，你也是😉"]
+const list=defaults
+let index=0
+for(const wish of defaults){
+ const row=document.createElement('label')
+ const box=document.createElement('input')
+ box.type='checkbox'
+ box.value=wish
+ row.append(box,wish)
+ choices.append(row)
+}
+function greeting(){
+ const selected=Array.from(choices.querySelectorAll('input:checked'),box=>box.value)
+ return [note.value.trim(),...selected].filter(Boolean).join('\n')
+}
+replyForm.oninput=()=>{goLine.disabled=!greeting()}
 replyForm.onsubmit=e=>{
  e.preventDefault()
- const msg=note.value.trim()
- if(!msg){note.setCustomValidity('請先寫下祝福');note.reportValidity();return}
- location.href='https://line.me/R/share?text='+encodeURIComponent(msg)
+ const msg=greeting()
+ if(msg)location.href='https://line.me/R/share?text='+encodeURIComponent(msg)
 }
 
-const colors=['#cb3622','#ffcf55','#fff6d5'],defaults=["願你冷的時候，有人把你的手放進口袋裡🤲🏻", "願你今晚好夢，明早醒來有好消息🪽", "願你想念的人，剛好也傳來一句聖誕快樂🎄", "願你的煩惱，像掌心的雪一樣融化❄️", "願新的一年，你有勇氣去做一直想做的事💪🏻", "謝謝你出現在我的這一年🫶🏻", "如果雪花能捎一句話，我想說，認識你真好🫰🏻", "聖誕快樂！願你愛的人都平安，你也是😉"]
-let list=JSON.parse(localStorage.wishesV2||'null')||defaults,index=0
-const fresh=[
-'願今晚的星光，照亮你明年想走的路。',
-'願你掛在心上的人，也時常想起你。',
-'把今年最後一點星光，留給明年第一個願望。',
-'願你回家的路上有燈，推開門時有笑聲。',
-'這一年，謝謝你陪我把好多小事笑成大事。',
-'願我們明年少說幾次「改天」，多說幾次「明天見」。',
-'願你有說走就走的旅程，也有捨不得離開的餐桌。',
-'願你拆開新的一年，發現裡面藏著期待已久的好消息。',
-'聖誕快樂！願你愛的人都平安，你也是。',
-'願你偶爾睡過頭，也剛好趕上喜歡的那班車。',
-'願你明年拍下的每一張笑臉，都是因為真的好開心。',
-'如果雪花能捎一句話，我想說，認識你真好。'
-]
-function syncChoices(){
- const chosen=lines.value.split('\n').map(x=>x.trim())
- choices.replaceChildren()
- for(const [i,v] of [...new Set([...fresh,...list])].entries()){
- const row=document.createElement('label'),box=document.createElement('input')
- box.type='checkbox';box.checked=chosen.includes(v)
- box.onchange=()=>{let a=lines.value.split('\n').map(x=>x.trim()).filter(x=>x&&x!==v);if(box.checked)a.push(v);lines.value=a.join('\n')}
- row.append(box,(i+1)+'　'+v);choices.append(row)
- }
-}
-lines.oninput=syncChoices
-editor.onclose=()=>{let v=lines.value.split('\n').map(s=>s.trim()).filter(Boolean);if(editor.returnValue=='save'&&v.length){list=v;localStorage.wishesV2=JSON.stringify(v);index=0;if(card.classList.contains('reading'))unwrap.click()}editor.returnValue=''}
 const ctx=snow.getContext('2d'),rand=Math.random
 let w,h,flakes=[],sparks=[],last=0
 function size(){w=snow.width=innerWidth;h=snow.height=innerHeight;flakes=Array.from({length:Math.min(390,w*.34)},()=>({x:rand()*w,y:rand()*h,z:rand()**2,a:rand()*7}))}
