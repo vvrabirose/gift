@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta property="og:title" content="Vivien 送你一份聖誕驚喜 🎄"><meta property="og:description" content="點亮星星，拆開我為你準備的禮物。"><meta property="og:image" content="https://vvrabirose.github.io/gift/tree.webp"><title>雪夜裡的聖誕祝福</title>
+<link rel="stylesheet" href="hand.css"><style>
+@font-face{font-family:script;src:url(script.woff2)}
+*{box-sizing:border-box}body{background:#021431;color:#fff5d9;margin:0;text-align:center;overflow:hidden;font-family:Georgia,"Songti TC",serif}
+main,canvas,#sky,#photo,section{position:absolute;inset:0;overflow:hidden}
+#sky{background:url(tree.webp) center/100% 100%;width:max(100vw,177.68dvh);left:50%;transform:translateX(-50%);transition:filter 1.5s;filter:brightness(.88)}
+main:after{content:'';position:absolute;inset:0;background:linear-gradient(#01132d55,transparent 27%,transparent 72%,#00132ae0);pointer-events:none}
+canvas{pointer-events:none;z-index:2;width:100%;height:100%}
+button{cursor:pointer;border:0;background:none;color:inherit;font:inherit;touch-action:manipulation}
+header{position:absolute;top:3.5%;width:100%;z-index:3;text-shadow:0 1px 16px #0a173d}
+h1{font:normal min(12.6vw,10.5dvh)/1.22 script;margin:0;color:#ffefc7;text-shadow:0 0 22px #ffc66c66}
+small{display:flex;align-items:center;justify-content:center;gap:16px;font-size:clamp(14px,2dvh,22px);letter-spacing:.55em}
+small:before,small:after{content:'';width:55px;height:1px;background:linear-gradient(90deg,transparent,#eed097)}
+small:after{transform:rotate(180deg)}
+#start{position:absolute;inset:20% 0 0;width:100%;z-index:4}
+#star{position:absolute;left:50%;top:79%;width:clamp(40px,6dvh,68px);transform:translate(-50%,-50%);transition:top 1.5s cubic-bezier(.4,0,.2,1),opacity .4s 1.4s;filter:drop-shadow(0 0 9px orange) drop-shadow(0 0 19px gold)}
+#star:before{content:'';position:absolute;inset:-20%;border:1px solid #ffe3a0;border-radius:50%;animation:ripple 2.4s infinite}
+@keyframes ripple{to{transform:scale(1.55);opacity:0}}
+svg{display:block;width:100%}
+label{position:absolute;bottom:6%;left:0;width:100%;font-size:clamp(16px,2.3dvh,22px);letter-spacing:.22em;text-shadow:0 1px 7px black;cursor:pointer}
+.lit #sky{filter:brightness(1.22)}.lit #star{top:4.2%;opacity:0}.lit #start label{opacity:0}
+section{opacity:0;transition:opacity 1s;pointer-events:none;z-index:1;background:#02102799;backdrop-filter:blur(9px)}
+.giving section{opacity:1;pointer-events:auto}
+#photo{background:url(gift.webp) center/contain no-repeat;mask-image:linear-gradient(90deg,transparent,black 14% 86%,transparent);width:min(100vw,80dvh);margin:auto;transition:filter .6s}
+#unwrap{position:absolute;inset:0;width:100%;background:linear-gradient(#021127c9,transparent 35%,transparent 70%,#001331ef)}
+#message{position:absolute;top:22%;left:50%;transform:translateX(-50%);width:min(85%,550px);font-size:clamp(22px,3.8dvh,36px);line-height:1.8;text-wrap:balance;overflow-wrap:anywhere;max-height:58%;overflow:auto;text-shadow:0 2px 10px #000}
+.reading #photo{filter:brightness(.4) blur(5px)}
+.tools{position:absolute;z-index:5;top:18px;right:18px;display:flex;gap:10px}
+.tools button{border:1px solid #ffeabc66;border-radius:50%;width:42px;height:42px;padding:10px;background:#07183255}
+dialog{background:#081d35;color:ivory;border:1px solid #ddbe82;border-radius:16px;width:min(92%,420px);padding:24px}dialog::backdrop{background:#00112caa}textarea{font:16px/1.7 sans-serif;width:100%;height:38dvh;padding:12px}dialog button{padding:14px}
+@media(max-width:700px){header{top:8%}.tools{top:8px;right:8px}.tools button{width:36px;height:36px;padding:8px}#photo{mask-image:linear-gradient(transparent 12%,black 32% 70%,transparent 90%)}}
+
+body,textarea,small,#message,label{font-family:'LXGW WenKai TC',cursive}
+small{font-size:clamp(18px,2.5dvh,25px)}
+.giving header{opacity:0;pointer-events:none}header{transition:opacity .65s}
+#photo,.reading #photo{width:min(100%,67dvh);filter:none;mask-image:linear-gradient(90deg,transparent,black 7% 93%,transparent)}
+#unwrap{background:linear-gradient(transparent 72%,#021329df)}
+.reading #unwrap{background:linear-gradient(transparent 38%,#020f23df 62%,#020f23f5)}
+#message{top:53%;width:min(88%,490px);max-height:26%;font-size:clamp(22px,min(6.9vw,4.2dvh),36px);line-height:1.55;letter-spacing:.05em}
+.reading #hint{bottom:13%;font-size:16px;color:#ffe2a2}
+#reply{display:none;position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#09352cdd;border:1px solid #e4cf9d;color:#fff5dc;border-radius:32px;padding:10px 25px;font-size:18px;white-space:nowrap}
+.reading #reply{display:block}
+#replyDialog textarea{height:20dvh;border-radius:10px;font-size:19px}
+#replyDialog p{line-height:1.55}
+#goLine{background:#067943;border-radius:24px;padding:10px 18px}
+dialog::backdrop{backdrop-filter:blur(6px)}
+@media(max-aspect-ratio:2/3){#photo,.reading #photo{mask-image:linear-gradient(transparent,black 18% 82%,transparent);background-size:cover}}
+@media(max-height:520px){#message{top:49%;font-size:19px}.reading #hint{bottom:16%}#reply{padding:5px 15px;font-size:16px}}
+.giving:not(.reading) #hint{bottom:39%;text-shadow:0 1px 4px black,0 2px 12px black;background:linear-gradient(90deg,transparent,#09182a77,transparent);padding:6px 0} 
+#message{max-height:19%;top:51%}
+#signature{display:none}
+.reading #signature{display:block;position:absolute;top:71%;left:50%;transform:translateX(-50%) rotate(-5deg);font:clamp(26px,5.5dvh,52px)/1.3 script;color:#ffdfa4;text-shadow:0 2px 10px #271206}
+#editor{max-height:92dvh;padding:18px;width:min(94%,530px)}
+#editor h2{margin:0}#editor p{margin:8px}
+#choices{max-height:38dvh;overflow:auto;text-align:left;border-block:1px solid #ffeabb44}
+#choices label{position:static;display:flex;gap:10px;align-items:center;font-size:18px;letter-spacing:0;padding:12px 4px;border-bottom:1px solid #ffffff18}
+#choices input{flex:none;width:19px;height:19px;accent-color:#f3c986}
+#choices label:has(:checked){background:#ffffff12;color:#ffdf9d}
+#lines{height:16dvh;border-radius:8px}
+#editor button{padding:10px;color:#ffdf9d}
+@media(max-height:520px){#message{top:44%;max-height:21%}.reading #signature{top:65%}}
+</style>
+<main id="card"><div id="sky"></div>
+<header><h1>Merry Christmas</h1><small>聖誕快樂</small></header>
+<button id="start"><span id="star"><svg viewBox="0 0 100 100"><defs><linearGradient id="gold" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#ffc249"/></linearGradient></defs><path fill="url(#gold)" stroke="#fff6be" stroke-width="3" d="M50 4 63 35 97 39 71 61 78 94 50 76 21 94 28 61 3 39 37 35Z"/></svg></span><label>輕觸星星，開啟驚喜</label></button>
+<section id="present" inert><div id="photo"></div><button id="unwrap"><span id="message" aria-live="polite"></span><span id="signature">Vivien</span><label id="hint">點開我送你的禮物</label></button><button id="reply" onclick="replyDialog.showModal()">回傳祝福</button></section>
+<canvas id="snow"></canvas>
+<div class="tools"><button id="again" hidden aria-label="重新開始" onclick="location.reload()">↻</button><button aria-label="自訂祝福" title="自訂祝福" onclick="lines.value=list.join('\n');syncChoices();editor.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 17 3 21 7 8 20 3 21Z M14 6 18 10"/></svg></button></div></main>
+<dialog id="editor"><form method="dialog"><h2>挑選聖誕祝福</h2><p>可複選，也可以在下方改寫。</p><div id="choices"></div><button type="button" onclick="lines.value='';syncChoices()">清空草稿</button><button type="button" onclick="lines.value=list.join('\n');syncChoices()">還原已儲存內容</button><p>每行一句，僅儲存在這台裝置。</p><textarea id="lines" required></textarea><button formnovalidate>取消</button><button value="save">儲存祝福</button></form></dialog>
+<dialog id="replyDialog" aria-labelledby="rt"><h2 id="rt">回傳祝福</h2>
+<form id="replyForm"><textarea id="note" aria-label="回傳的祝福" autofocus required maxlength="500" placeholder="也想對你說，聖誕快樂⋯⋯"></textarea>
+<p>前往 LINE 後，選擇收件人再送出。</p>
+<button type="button" onclick="replyDialog.close()">取消</button><button id="goLine">前往 LINE</button></form></dialog>
+<script>
+note.oninput=()=>note.setCustomValidity('')
+replyForm.onsubmit=e=>{
+ e.preventDefault()
+ const msg=note.value.trim()
+ if(!msg){note.setCustomValidity('請先寫下祝福');note.reportValidity();return}
+ location.href='https://line.me/R/share?text='+encodeURIComponent(msg)
+}
+
+const colors=['#cb3622','#ffcf55','#fff6d5'],defaults=['願你冷的時候，有人把你的手放進口袋裡。','願你今晚好夢，明早醒來有好消息。','願你想念的人，剛好也傳來一句聖誕快樂。','願你的煩惱，像掌心的雪一樣融化。','願你忙了一整年，終於能睡到自然醒。','願新的一年，你有勇氣去做一直想做的事。','謝謝你出現在我的這一年。','願明年聖誕，我們還能一起笑得這麼開心！']
+let list=JSON.parse(localStorage.wishes||'null')||defaults,index=0
+const fresh=[
+'願今晚的星光，照亮你明年想走的路。',
+'願你掛在心上的人，也時常想起你。',
+'把今年最後一點星光，留給明年第一個願望。',
+'願你回家的路上有燈，推開門時有笑聲。',
+'這一年，謝謝你陪我把好多小事笑成大事。',
+'願我們明年少說幾次「改天」，多說幾次「明天見」。',
+'願你有說走就走的旅程，也有捨不得離開的餐桌。',
+'願你拆開新的一年，發現裡面藏著期待已久的好消息。',
+'聖誕快樂！願你愛的人都平安，你也是。',
+'願你偶爾睡過頭，也剛好趕上喜歡的那班車。',
+'願你明年拍下的每一張笑臉，都是因為真的好開心。',
+'如果雪花能捎一句話，我想說，認識你真好。'
+]
+function syncChoices(){
+ const chosen=lines.value.split('\n').map(x=>x.trim())
+ choices.replaceChildren()
+ for(const [i,v] of [...new Set([...fresh,...list])].entries()){
+ const row=document.createElement('label'),box=document.createElement('input')
+ box.type='checkbox';box.checked=chosen.includes(v)
+ box.onchange=()=>{let a=lines.value.split('\n').map(x=>x.trim()).filter(x=>x&&x!==v);if(box.checked)a.push(v);lines.value=a.join('\n')}
+ row.append(box,(i+1)+'　'+v);choices.append(row)
+ }
+}
+lines.oninput=syncChoices
+editor.onclose=()=>{let v=lines.value.split('\n').map(s=>s.trim()).filter(Boolean);if(editor.returnValue=='save'&&v.length){list=v;localStorage.wishes=JSON.stringify(v);index=0;if(card.classList.contains('reading'))unwrap.click()}editor.returnValue=''}
+const ctx=snow.getContext('2d'),rand=Math.random
+let w,h,flakes=[],sparks=[],last=0
+function size(){w=snow.width=innerWidth;h=snow.height=innerHeight;flakes=Array.from({length:Math.min(390,w*.34)},()=>({x:rand()*w,y:rand()*h,z:rand()**2,a:rand()*7}))}
+onresize=size;size()
+function burst(y){for(let i=0;i<170;i++){let a=rand()*6.28,r=rand()*330;sparks.push({x:w/2,y:y*h,vx:r*Math.cos(a),vy:r*Math.sin(a)-70,t:1})}}
+function draw(now){
+let dt=Math.min(.04,(now-last)/1000);last=now;ctx.clearRect(0,0,w,h)
+for(let f of flakes){f.y=(f.y+dt*(21+72*f.z)+10)%(h+10)-10;f.x=(f.x+dt*(13+22*Math.sin(now*.001+f.a))+w)%w
+ctx.fillStyle='rgba(246,251,255,'+(.24+.48*Math.sin(f.a)**2)+')'
+ctx.beginPath();ctx.arc(f.x,f.y,.65+2.4*f.z,0,7);ctx.fill()}
+ctx.shadowColor='orange';ctx.shadowBlur=8
+for(let p of sparks){p.x+=dt*p.vx;p.y+=dt*p.vy;p.vy+=dt*155;p.t-=dt*.65;ctx.fillStyle='rgba(255,224,141,'+p.t+')';ctx.fillRect(p.x,p.y,3,3)}
+ctx.shadowBlur=0;sparks=sparks.filter(p=>p.t>0);requestAnimationFrame(draw)}
+requestAnimationFrame(draw)
+start.onclick=()=>{start.disabled=true;card.classList.add('lit');burst(.83);setTimeout(()=>burst(.234),1450);setTimeout(()=>{start.hidden=true;present.inert=false;again.hidden=false;card.classList.add('giving');unwrap.focus({preventScroll:true})},2700)}
+unwrap.onclick=()=>{card.classList.add('reading');burst(.67);message.scrollTop=0;message.textContent=list[index++%list.length];message.animate([{opacity:0,translate:'0 24vh'},{opacity:1,translate:'0 0'}],{duration:840,easing:'ease-out'});hint.textContent='再收一句祝福　✧　'+((index-1)%list.length+1)+' / '+list.length}
+</script></html>
