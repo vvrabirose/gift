@@ -80,8 +80,8 @@ replyForm.onsubmit=e=>{
  location.href='https://line.me/R/share?text='+encodeURIComponent(msg)
 }
 
-const colors=['#cb3622','#ffcf55','#fff6d5'],defaults=['願你冷的時候，有人把你的手放進口袋裡。','願你今晚好夢，明早醒來有好消息。','願你想念的人，剛好也傳來一句聖誕快樂。','願你的煩惱，像掌心的雪一樣融化。','願你忙了一整年，終於能睡到自然醒。','願新的一年，你有勇氣去做一直想做的事。','謝謝你出現在我的這一年。','願明年聖誕，我們還能一起笑得這麼開心！']
-let list=JSON.parse(localStorage.wishes||'null')||defaults,index=0
+const colors=['#cb3622','#ffcf55','#fff6d5'],defaults=["願你冷的時候，有人把你的手放進口袋裡🤲🏻", "願你今晚好夢，明早醒來有好消息🪽", "願你想念的人，剛好也傳來一句聖誕快樂🎄", "願你的煩惱，像掌心的雪一樣融化❄️", "願新的一年，你有勇氣去做一直想做的事💪🏻", "謝謝你出現在我的這一年🫶🏻", "如果雪花能捎一句話，我想說，認識你真好🫰🏻", "聖誕快樂！願你愛的人都平安，你也是😉"]
+let list=JSON.parse(localStorage.wishesV2||'null')||defaults,index=0
 const fresh=[
 '願今晚的星光，照亮你明年想走的路。',
 '願你掛在心上的人，也時常想起你。',
@@ -107,7 +107,7 @@ function syncChoices(){
  }
 }
 lines.oninput=syncChoices
-editor.onclose=()=>{let v=lines.value.split('\n').map(s=>s.trim()).filter(Boolean);if(editor.returnValue=='save'&&v.length){list=v;localStorage.wishes=JSON.stringify(v);index=0;if(card.classList.contains('reading'))unwrap.click()}editor.returnValue=''}
+editor.onclose=()=>{let v=lines.value.split('\n').map(s=>s.trim()).filter(Boolean);if(editor.returnValue=='save'&&v.length){list=v;localStorage.wishesV2=JSON.stringify(v);index=0;if(card.classList.contains('reading'))unwrap.click()}editor.returnValue=''}
 const ctx=snow.getContext('2d'),rand=Math.random
 let w,h,flakes=[],sparks=[],last=0
 function size(){w=snow.width=innerWidth;h=snow.height=innerHeight;flakes=Array.from({length:Math.min(390,w*.34)},()=>({x:rand()*w,y:rand()*h,z:rand()**2,a:rand()*7}))}
