@@ -70,8 +70,16 @@ dialog::backdrop{backdrop-filter:blur(6px)}
 #replyDialog textarea{height:clamp(70px,12dvh,110px);margin:8px 0;background:#fffaf0;color:#102743}
 #choices{max-height:36dvh;overscroll-behavior:contain}
 #choices label{line-height:1.45}
-#goLine:disabled{opacity:.5;cursor:default}
-#replyDialog footer{margin-top:12px}
+#replyForm button:disabled{opacity:.5;cursor:default}
+#replyDialog footer{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;align-items:center}
+#replyDialog footer button{font-size:16px;padding:10px 6px;min-height:44px;white-space:nowrap}
+#goLine,#wechat{flex:1;min-width:100px;border-radius:24px}
+#wechat{background:#096447;border:1px solid #68d2a5}
+#sendHelp{font-size:15px;margin:10px auto 0;color:#ffdf9d}
+#copyWish{padding:6px;text-decoration:underline}
+#replyDialog #manual{height:90px}
+#replyDialog{overflow:auto}
+@media(max-width:380px){#replyDialog footer{gap:4px}#replyDialog footer button{font-size:14px;padding:8px 4px;min-width:0}}
 
 @media(max-height:520px){#message{top:44%;max-height:21%}.reading #signature{top:65%}}
 </style>
@@ -88,7 +96,10 @@ dialog::backdrop{backdrop-filter:blur(6px)}
 <textarea id="note" maxlength="500" aria-label="自己寫祝福" placeholder="寫下想說的話，或直接勾選下方祝福⋯"></textarea>
 <p id="pick">聖誕祝福（可複選）</p>
 <div id="choices" role="group" aria-labelledby="pick"></div>
-<footer><button type="button" onclick="replyDialog.close()">取消</button><button id="goLine" disabled>前往 LINE</button></footer>
+<footer><button type="button" onclick="replyDialog.close()">取消</button><button id="goLine" disabled>前往 LINE</button><button type="button" id="wechat" disabled>分享至微信</button></footer>
+<div id="sendHelp" hidden><div id="shareStatus" role="status"></div>
+<button type="button" id="copyWish">複製祝福</button>
+<textarea hidden readonly id="manual" aria-label="長按複製祝福"></textarea></div>
 </form></dialog>
 <script>
 const colors=['#cb3622','#ffcf55','#fff6d5'],defaults=["願你冷的時候，有人把你的手放進口袋裡🤲🏻", "願你今晚好夢，明早醒來有好消息🪽", "願你想念的人，剛好也傳來一句聖誕快樂🎄", "願你的煩惱，像掌心的雪一樣融化❄️", "願新的一年，你有勇氣去做一直想做的事💪🏻", "謝謝你出現在我的這一年🫶🏻", "如果雪花能捎一句話，我想說，認識你真好🫰🏻", "聖誕快樂！願你愛的人都平安，你也是😉"]
@@ -114,7 +125,44 @@ function greeting(){
  const selected=Array.from(choices.querySelectorAll('input:checked'),box=>box.value)
  return [note.value.trim(),...selected].filter(Boolean).join('\n')
 }
-replyForm.oninput=()=>{goLine.disabled=!greeting()}
+const wx=document.getElementById('wechat'),helpPanel=document.getElementById('sendHelp'),statusText=document.getElementById('shareStatus'),manualText=document.getElementById('manual')
+replyForm.oninput=()=>{
+ goLine.disabled=wx.disabled=!greeting()
+ helpPanel.hidden=manualText.hidden=true
+}
+function showTip(t){
+ statusText.textContent=t
+ helpPanel.hidden=false
+ helpPanel.scrollIntoView({block:'nearest'})
+}
+async function copyGreeting(){
+ const text=greeting()
+ if(!text)return
+ try{
+  await navigator.clipboard.writeText(text)
+  manualText.hidden=true
+  showTip('祝福已複製，請到微信聊天室貼上傳送。')
+ }catch{
+  manualText.value=text
+  manualText.hidden=false
+  showTip('請長按下方文字複製，再貼到微信。')
+  manualText.focus()
+  manualText.select()
+ }
+}
+document.getElementById('copyWish').onclick=copyGreeting
+wx.onclick=async()=>{
+ const text=greeting()
+ if(!text)return
+ if(!navigator.share)return copyGreeting()
+ showTip('請在分享選單選擇微信。找不到微信時，可以複製祝福。')
+ try{
+  await navigator.share({text})
+  helpPanel.hidden=true
+ }catch(err){
+  if(err.name!=='AbortError')showTip('這裡無法開啟分享選單，請複製祝福到微信。')
+ }
+}
 replyForm.onsubmit=e=>{
  e.preventDefault()
  const msg=greeting()
